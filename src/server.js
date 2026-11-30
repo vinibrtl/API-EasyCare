@@ -105,7 +105,7 @@ app.post('/api/login', async (req, res) => {
 app.get('/usuario', async (req, res) => {
     try {
         const [usuarios] = await db.query(
-            'SELECT id_usuario, nome, email FROM usuario'
+            'SELECT id_usuario, nome, email FROM usuarios'
         );
 
         res.json(usuarios);
@@ -122,7 +122,7 @@ app.get('/usuario/:id', async (req, res) => {
         const { id } = req.params;
 
         const [usuarios] = await db.query(
-            'SELECT id_usuario, nome, email FROM usuario WHERE id_usuario = ?',
+            'SELECT id_usuario, nome, email FROM usuarios WHERE id_usuario = ?',
             [id]
         );
 

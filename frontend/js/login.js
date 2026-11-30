@@ -28,9 +28,11 @@ form.addEventListener('submit', async (evento) => {
     if (!resposta.ok) {
       throw new Error(resultado.message || 'Erro ao fazer login');
     }
+    
+    localStorage.setItem('idUsuario', resultado.id);
 
     mostrarMensagem(resultado.message, 'sucesso');
-    window.location.href = 'calendario.html';
+    window.location.href = 'dashboard.html';
   } catch (error) {
     mostrarMensagem(error.message, 'erro');
   }

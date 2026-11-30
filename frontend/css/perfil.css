@@ -1,0 +1,155 @@
+/* Bloco do perfil — valores tirados do Figma (telas account.html e conta do usuário) */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap');
+
+button.avatar {
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+button.avatar img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+}
+
+.perfil-fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(25, 29, 59, 0.6);
+    font-family: 'Instrument Sans', Arial, Helvetica, sans-serif;
+}
+
+.perfil-modal {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    background-color: white;
+    border-radius: 20px;
+    padding: 30px 40px 36px;
+    box-shadow: 0 6px 4px rgba(0, 0, 0, 0.4);
+}
+
+.perfil-modal h2 {
+    margin: 0 0 26px;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: black;
+}
+
+.perfil-fechar {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 22px;
+    color: #7d7d7d;
+    cursor: pointer;
+}
+
+.perfil-fechar:hover {
+    color: black;
+}
+
+.perfil-conteudo {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.perfil-lado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.perfil-foto {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background-color: #10aff7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.perfil-foto img {
+    width: 125px;
+    height: 125px;
+}
+
+.perfil-campos {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.perfil-campos label {
+    margin: 0 0 6px 14px;
+    font-size: 16px;
+    color: #7d7d7d;
+}
+
+.perfil-campos input {
+    height: 36px;
+    margin-bottom: 18px;
+    padding: 0 16px;
+    background-color: white;
+    border: 1px solid black;
+    border-radius: 20px;
+    box-shadow: 0 6px 4px rgba(0, 0, 0, 0.4);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.perfil-campos input:focus {
+    outline: 2px solid #10aff7;
+}
+
+.perfil-botao {
+    min-width: 140px;
+    height: 44px;
+    padding: 0 24px;
+    border: none;
+    border-radius: 18px;
+    background-color: #10aff7;
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.perfil-campos .perfil-botao {
+    align-self: flex-start;
+    margin-top: 6px;
+}
+
+.perfil-botao:hover {
+    background-color: #0b97d6;
+}
+
+.perfil-mensagem {
+    min-height: 20px;
+    margin: 14px 0 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.perfil-mensagem.sucesso {
+    color: #027a48;
+}
+
+.perfil-mensagem.erro {
+    color: #b42318;
+}
