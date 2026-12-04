@@ -68,7 +68,6 @@ async function carregarDocumentos() {
     }
 }
 
-// AQUI
 function idUsuarioLogado() {
   return localStorage.getItem('idUsuario');
 }

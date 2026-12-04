@@ -1,4 +1,3 @@
-// AQUI
 const API_URL = 'http://localhost:3000';
 
 const idUsuarioLogado = localStorage.getItem('idUsuario');

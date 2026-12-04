@@ -146,7 +146,6 @@ formulario.addEventListener('submit', salvarDocumento);
 botaoCancelar.addEventListener('click', limparFormulario);
 listarDocumentos();
 
-// AQUI
 function idUsuarioLogado() {
   return localStorage.getItem('idUsuario');
 }

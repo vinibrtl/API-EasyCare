@@ -111,7 +111,6 @@ botaoPerfil.addEventListener('click', async () => {
   });
 });
 
-// AQUI
 function enderecoFoto(foto) {
   return `${URL_API}${foto}`;
 }

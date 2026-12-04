@@ -1,4 +1,3 @@
-// AQUI
 const niveisTexto = [0.7, 0.8, 0.9, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.25, 2.5];
 
 function lerPreferencia(chave, padrao) {

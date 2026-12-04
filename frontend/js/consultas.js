@@ -176,7 +176,6 @@ botaoCancelar.addEventListener('click', limparFormulario);
 
 listarConsultas();
 
-// AQUI
 function idUsuarioLogado() {
   return localStorage.getItem('idUsuario');
 }

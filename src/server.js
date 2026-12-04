@@ -430,7 +430,6 @@ app.listen (port, () => {
     console.log(`Server rodando em http://localhost:${port}`);
 })
 
-// AQUI
 const bcrypt = require('bcrypt');
 const multer = require('multer');
 const path = require('path');
