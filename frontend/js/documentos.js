@@ -20,14 +20,15 @@ function mostrarMensagem(texto) {
 function limparFormulario() {
   formulario.reset();
   idEdicao = null;
+  campoArquivo.required = true;
   tituloFormulario.textContent = 'Novo documento';
   botaoSalvar.textContent = 'Salvar documento';
-  botaoCancelar.hidden = true;
+  fecharFormulario();
 }
 
 async function listarDocumentos() {
   try {
-    const resposta = await fetch(`${API_URL}/documentos`);
+    const resposta = await fetch(`${API_URL}/documentos?id_usuario=${idUsuarioLogado()}`);
     if (!resposta.ok) throw new Error('Erro ao listar documentos');
     const documentos = await resposta.json();
     listaDocumentos.innerHTML = '';
@@ -49,9 +50,11 @@ async function listarDocumentos() {
       observacao.textContent = `Observações: ${documento.observacao || 'Nenhuma'}`;
       const link = document.createElement('a');
       link.textContent = 'Abrir documento';
-      link.href = documento.arquivo;
+      link.href = enderecoDoArquivo(documento.arquivo);
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
+
+      adicionarMiniatura(card, documento);
 
       const acoes = document.createElement('div');
       acoes.classList.add('acoes');
@@ -83,49 +86,52 @@ function editarDocumento(documento) {
   idEdicao = documento.id_documento;
   campoTitulo.value = documento.titulo;
   campoTipo.value = documento.tipo;
-  campoArquivo.value = documento.arquivo;
+  campoArquivo.value = '';
+  campoArquivo.required = false;
   campoObservacao.value = documento.observacao || '';
   tituloFormulario.textContent = 'Editar documento';
   botaoSalvar.textContent = 'Atualizar documento';
-  botaoCancelar.hidden = false;
+  abrirFormulario();
 }
 
 async function salvarDocumento(evento) {
   evento.preventDefault();
-  const dados = {
-    titulo: campoTitulo.value.trim(),
-    tipo: campoTipo.value,
-    arquivo: campoArquivo.value.trim(),
-    observacao: campoObservacao.value.trim()
-  };
+  const dados = new FormData();
+  dados.append('titulo', campoTitulo.value.trim());
+  dados.append('tipo', campoTipo.value);
+  dados.append('observacao', campoObservacao.value.trim());
 
-  let url = `${API_URL}/documentos`;
+  if (campoArquivo.files.length > 0) {
+    dados.append('arquivo', campoArquivo.files[0]);
+  }
+
+  let url = `${API_URL}/documentos?id_usuario=${idUsuarioLogado()}`;
   let metodo = 'POST';
   if (idEdicao !== null) {
-    url = `${API_URL}/documentos/${idEdicao}`;
+    url = `${API_URL}/documentos/${idEdicao}?id_usuario=${idUsuarioLogado()}`;
     metodo = 'PUT';
   }
 
   try {
     const resposta = await fetch(url, {
       method: metodo,
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(dados)
+      body: dados
     });
-    if (!resposta.ok) throw new Error('Erro ao salvar documento');
+    const resultado = await resposta.json();
+    if (!resposta.ok) throw new Error(resultado.message || 'Erro ao salvar documento.');
     limparFormulario();
     await listarDocumentos();
     mostrarMensagem('Documento salvo com sucesso!');
   } catch (erro) {
     console.error(erro);
-    mostrarMensagem('Erro ao salvar documento.');
+    mostrarMensagem(erro.message);
   }
 }
 
 async function excluirDocumento(id) {
   if (!confirm('Deseja excluir este documento?')) return;
   try {
-    const resposta = await fetch(`${API_URL}/documentos/${id}`, {method: 'DELETE'});
+    const resposta = await fetch(`${API_URL}/documentos/${id}?id_usuario=${idUsuarioLogado()}`, {method: 'DELETE'});
     if (!resposta.ok) throw new Error('Erro ao excluir documento');
     limparFormulario();
     await listarDocumentos();
@@ -139,3 +145,53 @@ async function excluirDocumento(id) {
 formulario.addEventListener('submit', salvarDocumento);
 botaoCancelar.addEventListener('click', limparFormulario);
 listarDocumentos();
+
+// AQUI
+function idUsuarioLogado() {
+  return localStorage.getItem('idUsuario');
+}
+
+if (!idUsuarioLogado()) {
+  window.location.href = 'login.html';
+}
+
+function enderecoDoArquivo(arquivo) {
+  if (arquivo.startsWith('/uploads/')) {
+    return `${API_URL}${arquivo}`;
+  }
+  return arquivo;
+}
+
+function adicionarMiniatura(card, documento) {
+  if (!/\.(png|jpe?g|gif|webp)$/i.test(documento.arquivo)) return;
+
+  const miniatura = document.createElement('img');
+  miniatura.src = enderecoDoArquivo(documento.arquivo);
+  miniatura.alt = `Imagem do documento ${documento.titulo}`;
+  miniatura.classList.add('miniatura');
+  card.appendChild(miniatura);
+}
+
+const areaFormulario = document.getElementById('area-formulario');
+const botaoNovo = document.getElementById('botao-novo');
+
+function abrirFormulario() {
+  areaFormulario.hidden = false;
+  botaoNovo.setAttribute('aria-expanded', 'true');
+  areaFormulario.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  campoTitulo.focus({ preventScroll: true });
+}
+
+function fecharFormulario() {
+  areaFormulario.hidden = true;
+  botaoNovo.setAttribute('aria-expanded', 'false');
+}
+
+botaoNovo.addEventListener('click', () => {
+  if (!areaFormulario.hidden && idEdicao === null) {
+    fecharFormulario();
+    return;
+  }
+  limparFormulario();
+  abrirFormulario();
+});

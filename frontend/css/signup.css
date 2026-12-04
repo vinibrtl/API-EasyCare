@@ -132,3 +132,34 @@ footer {
     background-color: white;
     text-align: center;
 }
+
+
+/* AQUI */
+.mensagem {
+    margin: 0;
+    font-size: 13px;
+    text-align: center;
+}
+
+.mensagem.erro {
+    color: #d93025;
+}
+
+.mensagem.sucesso {
+    color: #1e8e3e;
+}
+
+nav a {
+    color: #e6e8f0;
+    padding: 8px 10px;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background-color: #303654;
+}
+
+nav a.ativo {
+    background-color: #13bce9;
+    color: white;
+}

@@ -1,4 +1,3 @@
-
 const API_URL = 'http://localhost:3000';
 
 const formulario = document.getElementById('form-consulta');
@@ -29,7 +28,7 @@ function limparFormulario() {
 
 async function listarConsultas() {
   try {
-    const resposta = await fetch(`${API_URL}/consultas`);
+    const resposta = await fetch(`${API_URL}/consultas?id_usuario=${idUsuarioLogado()}`);
 
     if (!resposta.ok) {
       throw new Error('Erro ao listar consultas');
@@ -114,11 +113,11 @@ async function salvarConsulta(evento) {
     observacao: campoObservacao.value.trim()
   };
 
-  let url = `${API_URL}/consultas`;
+  let url = `${API_URL}/consultas?id_usuario=${idUsuarioLogado()}`;
   let metodo = 'POST';
 
   if (idEdicao !== null) {
-    url = `${API_URL}/consultas/${idEdicao}`;
+    url = `${API_URL}/consultas/${idEdicao}?id_usuario=${idUsuarioLogado()}`;
     metodo = 'PUT';
   }
 
@@ -153,7 +152,7 @@ async function excluirConsulta(id) {
   }
 
   try {
-    const resposta = await fetch(`${API_URL}/consultas/${id}`, {
+    const resposta = await fetch(`${API_URL}/consultas/${id}?id_usuario=${idUsuarioLogado()}`, {
       method: 'DELETE'
     });
 
@@ -176,3 +175,12 @@ formulario.addEventListener('submit', salvarConsulta);
 botaoCancelar.addEventListener('click', limparFormulario);
 
 listarConsultas();
+
+// AQUI
+function idUsuarioLogado() {
+  return localStorage.getItem('idUsuario');
+}
+
+if (!idUsuarioLogado()) {
+  window.location.href = 'login.html';
+}

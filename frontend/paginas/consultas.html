@@ -5,8 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Consultas | EasyCare</title>
     <link rel="stylesheet" href="../css/consultas.css">
+    <link rel="stylesheet" href="../css/perfil.css">
     <script src="../js/consultas.js" defer></script>
     <link rel="preconnect" href="https://vlibras.gov.br">
+    <!-- AQUI -->
+    <link rel="stylesheet" href="../css/rodape.css">
+    <link rel="stylesheet" href="../css/cabecalho.css">
+    <link rel="stylesheet" href="../css/acessibilidade.css">
+    <script src="../js/acessibilidade.js"></script>
+    <!-- AQUI -->
+    <link rel="icon" type="image/png" href="../../imgs/favicon.png">
 </head>
 <body>
     <header class="header">
@@ -14,21 +22,20 @@
             <img src="../../imgs/logoEasyCareBranco.png" alt="EasyCare">
         </a>
 
+        <!-- AQUI -->
         <nav class="menu" aria-label="Menu principal">
             <a href="dashboard.html">Início</a>
-            <a href="consultas.html">Consultas</a>
-            <a  class="ativo" href="documentos.html">Documentos</a>
+            <a class="ativo" href="calendario.html">Calendário</a>
+            <a href="documentos.html">Prontuários</a>
         </nav>
 
         <div class="perfil">
             <span class="notificacao" title="Notificações"></span> <!--NÃP ESQUECER DE BAIXAR A IMAGEM-->
-            <span class="avatar" title="Perfil"> <img src="../../imgs/user.png" alt=""></span> <!--NÃP ESQUECER DE BAIXAR A IMAGEM-->
+            <button class="avatar" title="Perfil" id="botao-perfil"><img src="../../imgs/user.png" alt="Abrir perfil"></button> <!--NÃP ESQUECER DE BAIXAR A IMAGEM-->
         </div>
     </header>
 
     <main>
-        <div class="caminho">Início / Calendário / <strong>Consultas</strong></div>
-
         <div class="cabecalho-pagina">
             <div>
                 <h1>Consultas</h1>
@@ -74,6 +81,18 @@
         </div>
     </main>
 
+    <!-- AQUI -->
+    <footer class="rodape">
+        <img src="../../imgs/logoEasyCareBranco.png" alt="EasyCare">
+        <nav class="rodape-links" aria-label="Links do rodapé">
+            <a href="dashboard.html">Início</a>
+            <a href="calendario.html">Calendário</a>
+            <a href="documentos.html">Prontuários</a>
+            <a href="meusdados.html">Meus dados</a>
+        </nav>
+        <p>Todos os direitos reservados para Vinicius Bortoloti e Sofia Ferronatto</p>
+    </footer>
+
     <div vw class="enabled">
         <div vw-access-button class="active"></div>
         <div vw-plugin-wrapper>
@@ -84,5 +103,6 @@
         <script>
             new window.VLibras.Widget('https://vlibras.gov.br/app');
         </script>
+    <script src="../js/perfil.js"></script>
 </body>
 </html>

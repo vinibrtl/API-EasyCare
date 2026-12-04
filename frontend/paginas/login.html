@@ -5,39 +5,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EasyCare - Login</title>
     <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/entrada.css">
     <link rel="preconnect" href="https://vlibras.gov.br">
+    <!-- AQUI -->
+    <link rel="stylesheet" href="../css/cabecalho.css">
+    <link rel="stylesheet" href="../css/rodape.css">
+    <link rel="stylesheet" href="../css/acessibilidade.css">
+    <script src="../js/acessibilidade.js"></script>
+    <!-- AQUI -->
+    <link rel="icon" type="image/png" href="../../imgs/favicon.png">
 </head>
 
 <body>
-    <header>
-        <a href="index.html" class="logo-link">
-            <img class="logo" src="../../imgs/logoEasyCareBranco.png" alt="EasyCare">
+    <!-- AQUI -->
+    <header class="header publico">
+        <a class="marca" href="index.html">
+            <img src="../../imgs/logoEasyCareBranco.png" alt="EasyCare">
         </a>
-        <nav>
+        <nav class="menu" aria-label="Menu principal">
             <a href="index.html">Sobre</a>
             <a class="ativo" href="login.html">Entrar</a>
-            <a href="signup.html">Criar conta</a>
+            <a class="destaque" href="signup.html">Criar conta</a>
         </nav>
     </header>
 
+    <!-- AQUI -->
     <main class="login-page">
-        <form class="form-login" id="form-login">
+        <div class="entrada">
+            <div class="entrada-texto">
+                <h1>Bem-vindo de volta</h1>
+                <p>Entre para ver seus documentos, consultas e lembretes.</p>
+            </div>
 
-            <input type="email" placeholder="E-mail" id="email" required>
-            <input type="password" placeholder="Senha" id="senha" required>
-            <button type="submit">Entrar</button>
+            <form class="form-login caixa-entrada" id="form-login">
+                <label for="email">E-mail</label>
+                <input type="email" placeholder="seuemail@exemplo.com" id="email" autocomplete="email" required>
 
-            <p>
-                Não tem conta?
-                <a href="signup.html">Criar conta</a>
-            </p>
-        </form>
+                <label for="senha">Senha</label>
+                <input type="password" placeholder="Sua senha" id="senha" autocomplete="current-password" required>
+
+                <button type="submit">Entrar</button>
+                <p id="mensagem" class="mensagem" role="alert"></p>
+
+                <p class="troca-tela">
+                    Não tem conta?
+                    <a href="signup.html">Criar conta</a>
+                </p>
+            </form>
+        </div>
     </main>
 
-    <div id="mensagem" style="color: white; font-size: 100px;"></div>
-
-    <footer>
-        <p>Todos os direitos reservados EasyCare 2026</p>
+    <!-- AQUI -->
+    <footer class="rodape">
+        <img src="../../imgs/logoEasyCareBranco.png" alt="EasyCare">
+        <nav class="rodape-links" aria-label="Links do rodapé">
+            <a href="index.html">Sobre</a>
+            <a href="login.html">Entrar</a>
+            <a href="signup.html">Criar conta</a>
+        </nav>
+        <p>Todos os direitos reservados para Vinicius Bortoloti e Sofia Ferronatto</p>
     </footer>
 
     <script src="../js/login.js"></script>

@@ -9,113 +9,159 @@
  
     <link rel="stylesheet" href="../css/index.css">
     <link rel="preconnect" href="https://vlibras.gov.br">
+    <!-- AQUI -->
+    <link rel="stylesheet" href="../css/cabecalho.css">
+    <link rel="stylesheet" href="../css/rodape.css">
+    <link rel="stylesheet" href="../css/acessibilidade.css">
+    <script src="../js/acessibilidade.js"></script>
+    <!-- AQUI -->
+    <link rel="icon" type="image/png" href="../../imgs/favicon.png">
 </head>
  
 <body>
-    <header>
-        <a href="index.html" class="logo-link">
-            <img class="logo" src="../../imgs/logoEasyCareBranco.png" alt="EasyCare">
+    <!-- AQUI -->
+    <header class="header publico">
+        <a class="marca" href="index.html">
+            <img src="../../imgs/logoEasyCareBranco.png" alt="EasyCare">
         </a>
-        <nav>
-            <a href="index.html" class="ativo">Sobre</a>
+        <nav class="menu" aria-label="Menu principal">
+            <a class="ativo" href="index.html">Sobre</a>
             <a href="login.html">Entrar</a>
-            <a href="signup.html">Criar conta</a>
+            <a class="destaque" href="signup.html">Criar conta</a>
         </nav>
     </header>
  
-    <section class="inicio">
-        <div class="banner">
-            <h1>Bem-Vindo ao Easy Care</h1>
- 
-            <p>
-                EasyCare: um aplicativo principal de diminuir a perda e o
-                esquecimento de prontuários médicos.
-            </p>
- 
-            <div class="botoes">
-                <button class="login">acessar site</button>
-                <button>Cadastro</button>
+    <!-- AQUI -->
+    <main class="home">
+        <section class="home-hero">
+            <div class="home-conteudo home-hero-grade">
+                <div class="home-hero-texto">
+                    <p class="home-sobretitulo">Saúde organizada</p>
+                    <h1>Seus exames, consultas e lembretes no mesmo lugar.</h1>
+                    <p class="home-hero-descricao">O EasyCare existe para diminuir a perda e o esquecimento de prontuários médicos. Guarde seus documentos, marque consultas e receba lembretes das datas importantes.</p>
+                    <div class="home-botoes">
+                        <a class="home-botao" href="signup.html">Criar conta grátis</a>
+                        <a class="home-botao contorno" href="login.html">Já tenho conta</a>
+                    </div>
+                    <ul class="home-checks">
+                        <li>Exames sempre à mão</li>
+                        <li>Lembretes antes de cada consulta</li>
+                        <li>Acessível com VLibras</li>
+                    </ul>
+                </div>
+                <div class="home-hero-imagem">
+                    <img src="../../imgs/imgcalendario.png" alt="Tela do calendário do EasyCare em um notebook">
+                </div>
             </div>
-        </div>
-    </section>
- 
-    <section class="diferenciais">
-        <h2>Diferenciais e funcionalidades</h2>
-        <div class="cards">
-            <div class="card">
-                <h3>Gerenciamento de prontuários médicos</h3>
-                <p>
-                    Guarde todos os seus exames e documentos médicos
-                    organizados em um único lugar.
-                </p>
-                <button>Saiba sobre</button>
-            </div>
- 
-            <div class="card">
-                <h3>Gerencie uma conta para um menor de idade</h3>
-                <p>
-                    Tenha uma conta para acompanhar a saúde de seus filhos
-                    de forma simples e segura.
-                </p>
-                <button>Saiba sobre</button>
-            </div>
- 
-        <div class="card">
-                <h3>Atendimento de saúde</h3>
-                <p>
-                    Encontre unidades de saúde próximas e tenha informações
-                    importantes sempre à mão.
-                </p>
- 
-                <button>Saiba sobre</button>
-        </div>
-        </div>
-    </section>
-    <section class="organizacao">
-        <div class="texto">
-            <h2>Diferenciais e funcionalidades</h2>
-            <p>
-                Organize todas as suas consultas, exames, vacinas e
-                medicamentos em um único calendário inteligente.
-                Receba lembretes automáticos para não esquecer seus
-                compromissos e acompanhe sua saúde de forma simples.
-            </p>
-        </div>
- 
-        <div class="imagem">
-             <img src="../../imgs/imgcalendario.png" alt="Aplicativo EasyCare">
-        </div>
-    </section>
- 
-     <section class="familia">
-        <h2>Entenda mais sobre o EasyCare</h2>
-        <p>
-            O EasyCare é um aplicativo criado para facilitar a organização
-            da saúde de forma prática, segura e acessível. A proposta é
-            reunir em um único lugar informações importantes como exames,
-            consultas, vacinas, medicamentos e lembretes de cuidados,
-            evitando esquecimentos e tornando o acompanhamento da saúde
-            muito mais simples.
-        </p>
- 
-        <div class="familia-conteudo">
-            <div class="familia-card">
-                <h3>Compartilhamento com familiares</h3>
-                <p>
-                    Compartilhe os dados de saúde com pessoas de confiança
-                    de forma simples e segura.
-                </p>
-                <button>Saiba mais</button>
-            </div>
- 
-            <div class="familia-imagem">
-                <img src="../../imgs/imgfamilia.png" alt="Família">
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <footer>
-        <p>Todos os direitos reservados EasyCare 2026</p>
+        <section class="home-faixa clara" id="sobre" aria-labelledby="titulo-recursos">
+            <div class="home-conteudo">
+                <p class="home-sobretitulo">O que dá para fazer</p>
+                <h2 id="titulo-recursos">Tudo o que você precisa para cuidar da sua saúde</h2>
+                <div class="home-recursos">
+                    <article class="home-recurso">
+                        <span class="home-icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+                        </span>
+                        <h3>Prontuários e exames</h3>
+                        <p>Guarde exames, receitas e atestados em foto ou PDF, tudo organizado.</p>
+                    </article>
+                    <article class="home-recurso">
+                        <span class="home-icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                        </span>
+                        <h3>Calendário de consultas</h3>
+                        <p>Clique no dia e marque a consulta. Veja o mês inteiro de um jeito simples.</p>
+                    </article>
+                    <article class="home-recurso">
+                        <span class="home-icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+                        </span>
+                        <h3>Lembretes</h3>
+                        <p>Vacinas, remédios e retornos aparecem no seu painel antes da data.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-faixa" aria-labelledby="titulo-passos">
+            <div class="home-conteudo">
+                <p class="home-sobretitulo">Como funciona</p>
+                <h2 id="titulo-passos">Comece em três passos</h2>
+                <ol class="home-passos">
+                    <li>
+                        <span class="home-numero">1</span>
+                        <h3>Crie sua conta</h3>
+                        <p>Só nome, e-mail e senha. Leva menos de um minuto.</p>
+                    </li>
+                    <li>
+                        <span class="home-numero">2</span>
+                        <h3>Envie seus documentos</h3>
+                        <p>Tire foto do exame ou mande o PDF. Fica tudo guardado e organizado.</p>
+                    </li>
+                    <li>
+                        <span class="home-numero">3</span>
+                        <h3>Marque suas consultas</h3>
+                        <p>Clique no dia do calendário e veja os lembretes no seu painel.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="home-faixa suave" id="familia" aria-labelledby="titulo-familia">
+            <div class="home-conteudo home-dupla">
+                <div class="home-dupla-imagem">
+                    <img src="../../imgs/imgfamilia.png" alt="Família sorrindo junta no sofá">
+                </div>
+                <div class="home-dupla-texto">
+                    <p class="home-sobretitulo">Seus dados de saúde</p>
+                    <h2 id="titulo-familia">Suas informações sempre à mão</h2>
+                    <p>Em uma emergência, saber o tipo sanguíneo, as alergias e os remédios que você usa faz diferença. No EasyCare, tudo isso fica anotado junto com seus exames.</p>
+                    <ul class="home-lista">
+                        <li>Tipo sanguíneo, peso e altura</li>
+                        <li>Alergias, doenças e medicamentos</li>
+                        <li>Exames e receitas no mesmo lugar</li>
+                    </ul>
+                    <a class="home-botao" href="signup.html">Criar minha conta</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-faixa" aria-labelledby="titulo-acessivel">
+            <div class="home-conteudo home-dupla">
+                <div class="home-dupla-texto">
+                    <p class="home-sobretitulo">Acessibilidade</p>
+                    <h2 id="titulo-acessivel">Feito para todo mundo usar</h2>
+                    <p>O EasyCare foi pensado para ser fácil, inclusive para quem tem pouca familiaridade com tecnologia ou alguma dificuldade para ler a tela.</p>
+                </div>
+                <ul class="home-acessos">
+                    <li><strong>Modo escuro</strong><span>Menos brilho para os olhos</span></li>
+                    <li><strong>Alto contraste</strong><span>Texto bem visível</span></li>
+                    <li><strong>Tamanho da letra</strong><span>Aumente ou diminua</span></li>
+                    <li><strong>VLibras</strong><span>Tradução para Libras</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="home-chamada">
+            <div class="home-conteudo">
+                <h2>Comece a organizar sua saúde hoje</h2>
+                <p>É de graça e seus dados ficam com você.</p>
+                <a class="home-botao escuro" href="signup.html">Criar conta grátis</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- AQUI -->
+    <footer class="rodape">
+        <img src="../../imgs/logoEasyCareBranco.png" alt="EasyCare">
+        <nav class="rodape-links" aria-label="Links do rodapé">
+            <a href="index.html">Sobre</a>
+            <a href="login.html">Entrar</a>
+            <a href="signup.html">Criar conta</a>
+        </nav>
+        <p>Todos os direitos reservados para Vinicius Bortoloti e Sofia Ferronatto</p>
     </footer>
 
 <div vw class="enabled">

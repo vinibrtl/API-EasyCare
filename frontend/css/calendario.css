@@ -1,0 +1,339 @@
+/* AQUI */
+.calendario-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.calendario-topo h2 {
+    margin: 0;
+}
+
+.calendario-semana,
+.calendario-dias {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.calendario-semana {
+    margin-bottom: 8px;
+}
+
+.calendario-semana span {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #717b91;
+    text-transform: uppercase;
+}
+
+.dia {
+    min-height: 92px;
+    padding: 8px;
+    border: 1px solid #dce1ea;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow: hidden;
+}
+
+.dia.vazio {
+    background-color: #f0f1f4;
+    box-shadow: none;
+}
+
+.dia.hoje {
+    border: 2px solid #08b5f5;
+}
+
+.dia:not(.vazio) {
+    cursor: pointer;
+}
+
+.dia:not(.vazio):hover {
+    border-color: #08b5f5;
+}
+
+.numero-dia {
+    align-self: flex-start;
+    border: none;
+    background: none;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 13px;
+    color: #5f6982;
+    cursor: pointer;
+}
+
+.numero-dia:hover {
+    background-color: #e6f7fe;
+    color: #087cb6;
+}
+
+.dia.hoje .numero-dia {
+    font-weight: 700;
+    color: #08b5f5;
+}
+
+.tag-calendario {
+    display: block;
+    padding: 3px 8px;
+    border-radius: 20px;
+    color: white;
+    font-size: 11px;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tag-calendario.consulta {
+    background-color: #ffb630;
+    color: #3d2a00;
+}
+
+.tag-calendario.consulta:hover {
+    background-color: #e89d12;
+}
+
+.tag-calendario.lembrete {
+    background-color: #08b5f5;
+}
+
+.calendario-rodape {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.acoes-topo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.legenda {
+    display: flex;
+    gap: 14px;
+    font-size: 12px;
+    color: #5f6982;
+}
+
+.legenda span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bolinha {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.bolinha.consulta {
+    background-color: #ffb630;
+}
+
+.bolinha.lembrete {
+    background-color: #08b5f5;
+}
+
+.calendario-listas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.modal-agendar {
+    width: min(440px, calc(100% - 32px));
+    padding: 0;
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.modal-agendar::backdrop {
+    background-color: rgba(25, 29, 59, 0.55);
+}
+
+.modal-agendar form {
+    position: relative;
+    padding: 30px 32px 28px;
+}
+
+.modal-agendar h2 {
+    margin: 0 0 6px;
+    text-align: center;
+    font-size: 26px;
+    color: #111;
+}
+
+.fechar-modal {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    border: none;
+    background: none;
+    font-size: 26px;
+    line-height: 1;
+    color: #717b91;
+    cursor: pointer;
+}
+
+.escolha-tipo {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.escolha-tipo legend {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.escolha-tipo label {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid #dce1ea;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.escolha-tipo label:has(input:checked) {
+    border-color: #08b5f5;
+    background-color: #e6f7fe;
+}
+
+.escolha-tipo input {
+    width: auto;
+    margin: 0;
+    padding: 0;
+}
+
+.modal-agendar .campos input,
+.modal-agendar .campos select,
+.modal-agendar .campos textarea {
+    border-radius: 10px;
+}
+
+
+#campo-local,
+#campo-tipo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#campo-local[hidden],
+#campo-tipo[hidden] {
+    display: none;
+}
+
+.botao-largo {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.consulta-proxima {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid #e9ecf2;
+}
+
+.consulta-proxima h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: #202943;
+}
+
+.consulta-proxima p {
+    margin: 0;
+    font-size: 13px;
+    color: #737d90;
+}
+
+@media (max-width: 700px) {
+    .calendario-semana,
+    .calendario-dias {
+        gap: 4px;
+    }
+
+    .dia {
+        min-height: 64px;
+        padding: 4px;
+    }
+
+    .tag-calendario {
+        font-size: 0;
+        height: 10px;
+        padding: 0;
+    }
+}
+
+html[data-tema="escuro"] .dia {
+    background-color: #12152e;
+    border-color: #343a60;
+}
+
+html[data-tema="escuro"] .dia.vazio {
+    background-color: #1b1f3d;
+}
+
+html[data-tema="escuro"] .numero-dia,
+html[data-tema="escuro"] .calendario-semana span {
+    color: #b8bfd3;
+}
+
+html[data-tema="escuro"] .dia.hoje .numero-dia {
+    color: #6fd3ff;
+}
+
+html[data-tema="escuro"] .consulta-proxima {
+    border-color: #343a60;
+}
+
+html[data-tema="escuro"] .consulta-proxima h3,
+html[data-tema="escuro"] .modal-agendar h2 {
+    color: #f3f4fa;
+}
+
+html[data-tema="escuro"] .modal-agendar {
+    background-color: #1b1f3d;
+    color: #e6e8f0;
+}
+
+html[data-tema="escuro"] .escolha-tipo label {
+    border-color: #4a5178;
+}
+
+html[data-tema="escuro"] .escolha-tipo label:has(input:checked) {
+    background-color: #12324a;
+}
+
+html[data-tema="escuro"] .legenda {
+    color: #b8bfd3;
+}

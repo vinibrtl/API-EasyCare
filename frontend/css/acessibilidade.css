@@ -1,0 +1,209 @@
+/* AQUI */
+.acess-barra {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 900;
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    background-color: #191d3b;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.acess-barra button {
+    min-width: 38px;
+    height: 34px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: white;
+    color: #191d3b;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.acess-barra button:hover {
+    background-color: #dff4fd;
+}
+
+.acess-barra #acess-tema {
+    background-color: #08b5f5;
+    color: white;
+}
+
+.acess-barra #acess-tema:hover {
+    background-color: #079ed6;
+}
+
+:focus-visible {
+    outline: 3px solid #ffb630;
+    outline-offset: 2px;
+}
+
+html[data-tema="escuro"] body {
+    background-color: #10132b;
+    background-image: none;
+    color: #e6e8f0;
+}
+
+html[data-tema="escuro"] .cartao,
+html[data-tema="escuro"] .area-documentos,
+html[data-tema="escuro"] .area-consultas,
+html[data-tema="escuro"] .area-formulario,
+html[data-tema="escuro"] .form-login,
+html[data-tema="escuro"] .login-box,
+html[data-tema="escuro"] .perfil-modal,
+html[data-tema="escuro"] .organizacao {
+    background-color: #1b1f3d;
+    border-color: #343a60;
+    color: #e6e8f0;
+}
+
+html[data-tema="escuro"] h1,
+html[data-tema="escuro"] h2,
+html[data-tema="escuro"] h3,
+html[data-tema="escuro"] .painel h1,
+html[data-tema="escuro"] .cartao h2,
+html[data-tema="escuro"] .perfil-modal h2,
+html[data-tema="escuro"] .documento h3,
+html[data-tema="escuro"] .consulta h3,
+html[data-tema="escuro"] #resumo-documentos .registro h3 {
+    color: #f3f4fa;
+}
+
+html[data-tema="escuro"] p,
+html[data-tema="escuro"] label,
+html[data-tema="escuro"] .total,
+html[data-tema="escuro"] .aviso,
+html[data-tema="escuro"] .caminho,
+html[data-tema="escuro"] .cabecalho-pagina p,
+html[data-tema="escuro"] .descricao-form,
+html[data-tema="escuro"] .documento p,
+html[data-tema="escuro"] .consulta p,
+html[data-tema="escuro"] #resumo-documentos .registro p,
+html[data-tema="escuro"] .form-login p,
+html[data-tema="escuro"] .login-box p,
+html[data-tema="escuro"] .perfil-campos label {
+    color: #b8bfd3;
+}
+
+html[data-tema="escuro"] .caminho strong {
+    color: #e6e8f0;
+}
+
+html[data-tema="escuro"] #resumo-consultas .registro p {
+    color: #5b4a24;
+}
+
+html[data-tema="escuro"] .documento,
+html[data-tema="escuro"] .consulta,
+html[data-tema="escuro"] #resumo-documentos .registro {
+    border-color: #343a60;
+}
+
+html[data-tema="escuro"] input,
+html[data-tema="escuro"] textarea,
+html[data-tema="escuro"] select,
+html[data-tema="escuro"] .perfil-campos input,
+html[data-tema="escuro"] .form-login input,
+html[data-tema="escuro"] .login-box input {
+    background-color: #12152e;
+    border-color: #4a5178;
+    color: #e6e8f0;
+}
+
+html[data-tema="escuro"] input::placeholder,
+html[data-tema="escuro"] textarea::placeholder {
+    color: #8890a8;
+}
+
+html[data-tema="escuro"] #cancelar,
+html[data-tema="escuro"] button.secundario {
+    background-color: #2a2f50;
+    color: #e6e8f0;
+}
+
+html[data-tema="escuro"] button.excluir {
+    background-color: transparent;
+    border-color: #8a4450;
+    color: #ff9aa5;
+}
+
+html[data-tema="escuro"] .perfil-fechar {
+    color: #b8bfd3;
+}
+
+html[data-tema="escuro"] .perfil-fechar:hover {
+    color: white;
+}
+
+html[data-tema="escuro"] footer {
+    background-color: #1b1f3d;
+    color: #e6e8f0;
+}
+
+html[data-tema="escuro"] .acess-barra {
+    background-color: #2a2f50;
+}
+
+html[data-tema="escuro"] #mensagem {
+    color: #6fd3ff;
+}
+
+html[data-tema="escuro"] .perfil-mensagem.erro,
+html[data-tema="escuro"] #mensagem.erro {
+    color: #ff9aa5;
+}
+
+html[data-tema="escuro"] .perfil-mensagem.sucesso,
+html[data-tema="escuro"] #mensagem.sucesso {
+    color: #7ee2a8;
+}
+
+.acess-barra #acess-contraste {
+    background-color: #ffe14d;
+    color: black;
+}
+
+html[data-contraste="alto"] body,
+html[data-contraste="alto"] body *:not(img):not(.acess-barra):not(.acess-barra *):not([vw]):not([vw] *) {
+    background-color: black !important;
+    background-image: none !important;
+    color: white !important;
+    border-color: white !important;
+    box-shadow: none !important;
+}
+
+html[data-contraste="alto"] a,
+html[data-contraste="alto"] a * {
+    color: #ffe14d !important;
+    text-decoration: underline !important;
+}
+
+html[data-contraste="alto"] button:not(.acess-barra button),
+html[data-contraste="alto"] .botao,
+html[data-contraste="alto"] .botao-azul,
+html[data-contraste="alto"] input[type="submit"] {
+    background-color: #ffe14d !important;
+    color: black !important;
+    border: 2px solid white !important;
+}
+
+html[data-contraste="alto"] input,
+html[data-contraste="alto"] textarea,
+html[data-contraste="alto"] select {
+    border: 2px solid white !important;
+}
+
+html[data-contraste="alto"] input::placeholder,
+html[data-contraste="alto"] textarea::placeholder {
+    color: #d0d0d0 !important;
+}
+
+html[data-contraste="alto"] :focus-visible {
+    outline: 3px solid #00e5ff !important;
+}

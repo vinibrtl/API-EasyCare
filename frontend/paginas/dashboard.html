@@ -12,6 +12,13 @@
     
     <script src="../js/dashboard.js" defer></script>
     <link rel="preconnect" href="https://vlibras.gov.br">
+    <!-- AQUI -->
+    <link rel="stylesheet" href="../css/rodape.css">
+    <link rel="stylesheet" href="../css/cabecalho.css">
+    <link rel="stylesheet" href="../css/acessibilidade.css">
+    <script src="../js/acessibilidade.js"></script>
+    <!-- AQUI -->
+    <link rel="icon" type="image/png" href="../../imgs/favicon.png">
 </head>
 <body>
     <header class="header">
@@ -19,10 +26,11 @@
             <img src="../../imgs/logoEasyCareBranco.png" alt="EasyCare">
         </a>
 
+        <!-- AQUI -->
         <nav class="menu" aria-label="Menu principal">
-            <a  class="ativo" href="dashboard.html">Início</a>
-            <a href="consultas.html">Consultas</a>
-            <a href="documentos.html">Documentos</a>
+            <a class="ativo" href="dashboard.html">Início</a>
+            <a href="calendario.html">Calendário</a>
+            <a href="documentos.html">Prontuários</a>
         </nav>
 
         <div class="perfil">
@@ -31,34 +39,84 @@
         </div>
     </header>
 
-        <main class="painel">
-        <div class="painel-topo">
-            <h1 id="boas-vindas">Seja bem-vindo!</h1>
-            <a class="botao-azul" href="responsavel.html">Responsável</a>
-        </div>
-
-        <section class="cartoes">
-            <div class="cartao cartao-consultas">
-                <h2>Suas consultas</h2>
-                <p class="total"><strong id="total-consultas">-</strong> cadastradas</p>
-                <div id="resumo-consultas">Carregando consultas...</div>
-                <a class="botao-azul" href="consultas.html">Nova consulta</a>
-            </div>
-
-            <div class="cartao cartao-documentos">
-                <h2>Seus documentos</h2>
-                <p class="total"><strong id="total-documentos">-</strong> cadastrados</p>
-                <div id="resumo-documentos">Carregando documentos...</div>
-                <a class="botao-azul" href="documentos.html">Novo documento</a>
+    <main class="painel">
+        <section class="painel-topo">
+            <div class="painel-topo-conteudo">
+                <div>
+                    <p class="data-hoje" id="data-hoje"></p>
+                    <h1 id="boas-vindas">Seja bem-vindo!</h1>
+                    <p class="resumo-hoje" id="resumo-hoje">Carregando seu dia...</p>
+                </div>
+                <div class="acoes-rapidas">
+                    <a class="botao-azul" href="calendario.html">Nova consulta</a>
+                    <a class="botao-azul contorno" href="documentos.html">Enviar documento</a>
+                </div>
             </div>
         </section>
 
-        <div class="cartao aviso">
-            A vacina da gripe está se aproximando, não deixe de fazê-la.
-        </div>
+        <div class="painel-conteudo">
+            <div class="painel-grade">
+                <section class="cartao cartao-consultas" aria-labelledby="titulo-consultas">
+                    <div class="cartao-cabeca">
+                        <h2 id="titulo-consultas">Próximas consultas</h2>
+                        <a href="calendario.html">Ver calendário</a>
+                    </div>
+                    <div id="resumo-consultas" class="lista-consultas">Carregando consultas...</div>
+                </section>
 
-        <p id="mensagem" role="status"></p>
+                <section class="cartao cartao-lembretes" id="area-lembretes" aria-labelledby="titulo-lembretes">
+                    <div class="cartao-cabeca">
+                        <h2 id="titulo-lembretes">Próximos 14 dias</h2>
+                    </div>
+                    <ul id="lista-lembretes" class="linha-tempo"><li class="vazio">Carregando...</li></ul>
+                </section>
+            </div>
+
+            <section class="cartao cartao-documentos" aria-labelledby="titulo-documentos">
+                <div class="cartao-cabeca">
+                    <h2 id="titulo-documentos">Documentos recentes</h2>
+                    <a href="documentos.html">Ver todos (<span id="total-documentos">0</span>)</a>
+                </div>
+                <ul id="resumo-documentos" class="lista-documentos"><li>Carregando documentos...</li></ul>
+            </section>
+
+            <section class="atalhos" aria-labelledby="titulo-atalhos">
+                <h2 id="titulo-atalhos">Atalhos</h2>
+                <div class="atalhos-grade">
+                    <a class="atalho" href="calendario.html">
+                        <strong>Calendário</strong>
+                        <span>Veja o mês inteiro</span>
+                    </a>
+                    <a class="atalho" href="consultas.html">
+                        <strong>Consultas</strong>
+                        <span>Todas as suas consultas</span>
+                    </a>
+                    <a class="atalho" href="documentos.html">
+                        <strong>Prontuários</strong>
+                        <span>Exames e receitas</span>
+                    </a>
+                    <a class="atalho" href="meusdados.html">
+                        <strong>Meus dados</strong>
+                        <span>Sangue, alergias e mais</span>
+                    </a>
+                </div>
+            </section>
+
+            <p id="mensagem" role="status"></p>
+        </div>
     </main>
+
+    <!-- AQUI -->
+    <footer class="rodape">
+        <img src="../../imgs/logoEasyCareBranco.png" alt="EasyCare">
+        <nav class="rodape-links" aria-label="Links do rodapé">
+            <a href="dashboard.html">Início</a>
+            <a href="calendario.html">Calendário</a>
+            <a href="documentos.html">Prontuários</a>
+            <a href="meusdados.html">Meus dados</a>
+        </nav>
+        <p>Todos os direitos reservados para Vinicius Bortoloti e Sofia Ferronatto</p>
+    </footer>
 
     <div vw class="enabled">
         <div vw-access-button class="active"></div>

@@ -259,3 +259,232 @@ select {
 .documento a:hover {
     text-decoration: underline;
 }
+
+/* AQUI */
+.miniatura {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #e9ecf2;
+}
+
+#arquivo {
+    padding: 14px;
+    border: 2px dashed #b9c6dc;
+    border-radius: 8px;
+    background-color: #f5f9ff;
+    color: #5f6982;
+    cursor: pointer;
+}
+
+#arquivo:hover,
+#arquivo:focus {
+    border-color: #08b5f5;
+    background-color: #ecf8fe;
+}
+
+#arquivo::file-selector-button {
+    margin-right: 12px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 5px;
+    background-color: #08b5f5;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#arquivo::file-selector-button:hover {
+    background-color: #079ed6;
+}
+
+button {
+    border: none;
+    border-radius: 5px;
+    background-color: #08b5f5;
+    color: white;
+    padding: 11px 15px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#salvar:hover {
+    background-color: #079ed6;
+}
+
+html[data-tema="escuro"] #arquivo {
+    background-color: #12152e;
+    border-color: #4a5178;
+    color: #b8bfd3;
+}
+
+main {
+    max-width: 1040px;
+}
+
+.cabecalho-pagina h1 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.cabecalho-pagina p {
+    font-size: 15px;
+}
+
+#botao-novo {
+    flex-shrink: 0;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#botao-novo:hover {
+    background-color: #079ed6;
+}
+
+.area-formulario,
+.area-documentos {
+    border-radius: 14px;
+    padding: 26px 28px;
+}
+
+.area-formulario {
+    margin-bottom: 20px;
+    border: 1px solid #bfe9fb;
+    box-shadow: 0 4px 14px rgba(8, 181, 245, 0.08);
+    scroll-margin-top: 90px;
+}
+
+.area-formulario[hidden] {
+    display: none;
+}
+
+.campos-grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo label {
+    margin-top: 0;
+}
+
+.campo input:not([type="file"]),
+.campo select {
+    height: 46px;
+    border-radius: 8px;
+}
+
+.campo textarea {
+    min-height: 66px;
+    border-radius: 8px;
+}
+
+.botoes {
+    margin-top: 20px;
+}
+
+.botoes button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#mensagem:empty {
+    display: none;
+}
+
+#mensagem {
+    margin: 0 0 16px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#lista-documentos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    color: #717b91;
+    font-size: 15px;
+}
+
+.documento {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "titulo miniatura"
+        "tipo miniatura"
+        "obs obs"
+        "link link"
+        "acoes acoes";
+    align-content: start;
+    gap: 0 12px;
+    padding: 18px;
+    border: 1px solid #e3e7ef;
+    border-radius: 12px;
+}
+
+.documento h3 {
+    grid-area: titulo;
+    margin: 0 0 4px;
+}
+
+.documento p:nth-of-type(1) {
+    grid-area: tipo;
+}
+
+.documento p:nth-of-type(2) {
+    grid-area: obs;
+    margin-top: 8px;
+}
+
+.documento .miniatura {
+    grid-area: miniatura;
+    width: 56px;
+    height: 56px;
+}
+
+.documento > a {
+    grid-area: link;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.documento .acoes {
+    grid-area: acoes;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #eef1f6;
+}
+
+@media (max-width: 700px) {
+    .cabecalho-pagina {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .campos-grade {
+        grid-template-columns: 1fr;
+    }
+}
+
+html[data-tema="escuro"] .area-formulario {
+    border-color: #2a5a7a;
+    box-shadow: none;
+}
+
+html[data-tema="escuro"] .documento,
+html[data-tema="escuro"] .documento .acoes {
+    border-color: #343a60;
+}

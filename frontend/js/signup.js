@@ -19,6 +19,11 @@ form.addEventListener('submit', async (evento) => {
     senha: document.getElementById('senha').value,
   };
 
+  if (dados.senha !== document.getElementById('confirmar-senha').value) {
+    mostrarMensagem('As senhas não são iguais.', 'erro');
+    return;
+  }
+
   try {
     const resposta = await fetch(`${API_URL}/usuarios`, {
       method: 'POST',

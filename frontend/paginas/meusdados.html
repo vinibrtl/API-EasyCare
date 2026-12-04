@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- AQUI -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus dados | EasyCare</title>
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/familiares.css">
+    <link rel="stylesheet" href="../css/perfil.css">
+    <link rel="stylesheet" href="../css/rodape.css">
+    <link rel="stylesheet" href="../css/cabecalho.css">
+    <link rel="stylesheet" href="../css/acessibilidade.css">
+    <script src="../js/acessibilidade.js"></script>
+    <script src="../js/meusdados.js" defer></script>
+    <link rel="preconnect" href="https://vlibras.gov.br">
+    <!-- AQUI -->
+    <link rel="icon" type="image/png" href="../../imgs/favicon.png">
+</head>
+<body>
+    <header class="header">
+        <a class="marca" href="dashboard.html">
+            <img src="../../imgs/logoEasyCareBranco.png" alt="EasyCare">
+        </a>
+
+        <nav class="menu" aria-label="Menu principal">
+            <a href="dashboard.html">Início</a>
+            <a href="calendario.html">Calendário</a>
+            <a href="documentos.html">Prontuários</a>
+        </nav>
+
+        <div class="perfil">
+            <button class="avatar" title="Perfil" id="botao-perfil"><img src="../../imgs/user.png" alt="Abrir perfil"></button>
+        </div>
+    </header>
+
+    <main>
+        <div class="cabecalho-pagina">
+            <div>
+                <h1>Meus dados</h1>
+                <p>Seus dados pessoais e de saúde. Eles ajudam em uma emergência e podem ser vistos por quem cuida de você.</p>
+            </div>
+        </div>
+
+        <section class="caixa">
+            <h2>Dados pessoais</h2>
+            <form id="form-dados" class="campos form-dependente">
+                <div><label for="nome">Nome *</label><input id="nome" maxlength="100" required></div>
+                <div><label for="sobrenome">Sobrenome</label><input id="sobrenome" maxlength="100"></div>
+                <div><label for="email">E-mail *</label><input id="email" type="email" maxlength="50" required></div>
+                <div><label for="cpf">CPF</label><input id="cpf" maxlength="20" inputmode="numeric" placeholder="000.000.000-00"></div>
+                <div><label for="data_nascimento">Data de nascimento</label><input id="data_nascimento" type="date"></div>
+                <div>
+                    <label for="sexo">Sexo</label>
+                    <select id="sexo">
+                        <option value="">Selecione</option>
+                        <option>Feminino</option>
+                        <option>Masculino</option>
+                        <option>Outro</option>
+                    </select>
+                </div>
+                <div><label for="altura">Altura (m)</label><input id="altura" maxlength="10" placeholder="Ex.: 1,20"></div>
+                <div><label for="peso">Peso (kg)</label><input id="peso" maxlength="10" placeholder="Ex.: 25"></div>
+                <div>
+                    <label for="tipo_sanguineo">Tipo sanguíneo</label>
+                    <select id="tipo_sanguineo">
+                        <option value="">Selecione</option>
+                        <option>A+</option><option>A-</option>
+                        <option>B+</option><option>B-</option>
+                        <option>AB+</option><option>AB-</option>
+                        <option>O+</option><option>O-</option>
+                    </select>
+                </div>
+                <div><label for="endereco">Endereço</label><input id="endereco" maxlength="200"></div>
+                <div><label for="medicamentos">Uso de medicamentos contínuos</label><textarea id="medicamentos" maxlength="300"></textarea></div>
+                <div><label for="doencas">Doenças</label><textarea id="doencas" maxlength="300"></textarea></div>
+                <div><label for="sindrome">Síndrome</label><input id="sindrome" maxlength="200"></div>
+                <div><label for="alergias">Alergia(s)</label><input id="alergias" maxlength="300"></div>
+
+                <div class="campo-largo botoes-form">
+                    <button type="submit" class="botao" id="salvar">Salvar meus dados</button>
+                </div>
+            </form>
+            <p id="mensagem" class="aviso-pagina" role="status"></p>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <img src="../../imgs/logoEasyCareBranco.png" alt="EasyCare">
+        <nav class="rodape-links" aria-label="Links do rodapé">
+            <a href="dashboard.html">Início</a>
+            <a href="calendario.html">Calendário</a>
+            <a href="documentos.html">Prontuários</a>
+            <a href="meusdados.html">Meus dados</a>
+        </nav>
+        <p>Todos os direitos reservados para Vinicius Bortoloti e Sofia Ferronatto</p>
+    </footer>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+    <script src="../js/perfil.js"></script>
+</body>
+</html>

@@ -1,12 +1,149 @@
-<!--fora do mvp :<-->
 <!DOCTYPE html>
-<html lang="en">
+<!-- AQUI -->
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Calendário | EasyCare</title>
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/calendario.css">
+    <link rel="stylesheet" href="../css/perfil.css">
+    <link rel="stylesheet" href="../css/rodape.css">
+    <link rel="stylesheet" href="../css/cabecalho.css">
+    <link rel="stylesheet" href="../css/acessibilidade.css">
+    <script src="../js/acessibilidade.js"></script>
+    <script src="../js/calendario.js" defer></script>
+    <link rel="preconnect" href="https://vlibras.gov.br">
+    <!-- AQUI -->
+    <link rel="icon" type="image/png" href="../../imgs/favicon.png">
 </head>
 <body>
-    <h1>DEU CERTO! LOGADO</h1>
+    <header class="header">
+        <a class="marca" href="dashboard.html">
+            <img src="../../imgs/logoEasyCareBranco.png" alt="EasyCare">
+        </a>
+
+        <nav class="menu" aria-label="Menu principal">
+            <a href="dashboard.html">Início</a>
+            <a class="ativo" href="calendario.html">Calendário</a>
+            <a href="documentos.html">Prontuários</a>
+        </nav>
+
+        <div class="perfil">
+            <button class="avatar" title="Perfil" id="botao-perfil"><img src="../../imgs/user.png" alt="Abrir perfil"></button>
+        </div>
+    </header>
+
+    <main>
+        <div class="cabecalho-pagina">
+            <div>
+                <h1>Calendário</h1>
+                <p>Clique em um dia para marcar uma consulta ou um evento (vacina, remédio, exame...).</p>
+            </div>
+            <div class="acoes-topo">
+                <button type="button" class="botao secundario" id="novo-lembrete">Novo evento</button>
+                <a class="botao" href="consultas.html">Nova consulta</a>
+            </div>
+        </div>
+
+        <section class="caixa">
+            <div class="calendario-topo">
+                <button type="button" class="botao secundario" id="mes-anterior" aria-label="Mês anterior">&lsaquo; Anterior</button>
+                <h2 id="titulo-mes" aria-live="polite">Mês</h2>
+                <button type="button" class="botao secundario" id="mes-seguinte" aria-label="Próximo mês">Próximo &rsaquo;</button>
+            </div>
+
+            <div class="calendario-semana" aria-hidden="true">
+                <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+            </div>
+
+            <div class="calendario-dias" id="calendario-dias"></div>
+
+            <div class="calendario-rodape">
+                <button type="button" class="botao secundario" id="mes-atual">Voltar para hoje</button>
+                <div class="legenda" aria-hidden="true">
+                    <span><i class="bolinha consulta"></i> Consulta</span>
+                    <span><i class="bolinha lembrete"></i> Evento</span>
+                </div>
+                <p id="mensagem" class="aviso-pagina" role="status"></p>
+            </div>
+        </section>
+
+        <div class="calendario-listas">
+            <section class="caixa">
+                <h2>Próximas consultas</h2>
+                <div id="lista-proximas"><p>Carregando...</p></div>
+            </section>
+
+            <section class="caixa">
+                <h2>Próximos eventos</h2>
+                <div id="lista-lembretes"><p>Carregando...</p></div>
+            </section>
+        </div>
+
+        <dialog class="modal-agendar" id="modal-agendar" aria-labelledby="titulo-modal">
+            <form id="form-agendar" class="campos" method="dialog">
+                <button type="button" class="fechar-modal" id="fechar-modal" aria-label="Fechar">&times;</button>
+                <h2 id="titulo-modal">Agendar data</h2>
+
+                <fieldset class="escolha-tipo">
+                    <legend>O que você quer marcar?</legend>
+                    <label><input type="radio" name="marcar" value="consulta" checked> Consulta</label>
+                    <label><input type="radio" name="marcar" value="lembrete"> Evento</label>
+                </fieldset>
+
+                <label for="agendar-data">Data</label>
+                <input type="date" id="agendar-data" required>
+
+                <label for="agendar-titulo" id="rotulo-titulo">Especialidade</label>
+                <input id="agendar-titulo" maxlength="100" required placeholder="Ex.: Cardiologia">
+
+                <div id="campo-local">
+                    <label for="agendar-local">Local</label>
+                    <input id="agendar-local" maxlength="150" placeholder="Ex.: UBS Centro">
+                </div>
+
+                <div id="campo-tipo" hidden>
+                    <label for="agendar-tipo">Tipo de evento</label>
+                    <select id="agendar-tipo">
+                        <option>Vacina</option>
+                        <option>Medicamento</option>
+                        <option>Exame</option>
+                        <option>Retorno</option>
+                        <option>Outro</option>
+                    </select>
+                </div>
+
+                <label for="agendar-descricao">Descrição (jejum e horário)</label>
+                <textarea id="agendar-descricao" maxlength="300" placeholder="Ex.: 10h, levar exames anteriores"></textarea>
+
+                <p id="mensagem-modal" class="aviso-pagina" role="alert"></p>
+                <button type="submit" class="botao botao-largo" id="botao-marcar">Marcar</button>
+            </form>
+        </dialog>
+    </main>
+
+    <footer class="rodape">
+        <img src="../../imgs/logoEasyCareBranco.png" alt="EasyCare">
+        <nav class="rodape-links" aria-label="Links do rodapé">
+            <a href="dashboard.html">Início</a>
+            <a href="calendario.html">Calendário</a>
+            <a href="documentos.html">Prontuários</a>
+            <a href="meusdados.html">Meus dados</a>
+        </nav>
+        <p>Todos os direitos reservados para Vinicius Bortoloti e Sofia Ferronatto</p>
+    </footer>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+    <script src="../js/perfil.js"></script>
 </body>
 </html>
